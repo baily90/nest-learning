@@ -1,0 +1,15 @@
+{
+  "name": "nest-learning",
+  "version": "1.0.0",
+  "private": true,
+  "description": "NestJS 全栈与生产级微服务系统学习",
+  "type": "module",
+  "scripts": {
+    "docs:dev": "vitepress dev --host",
+    "docs:build": "vitepress build",
+    "docs:preview": "vitepress preview --host"
+  },
+  "devDependencies": {
+    "vitepress": "^1.6.4"
+  }
+}
