@@ -1,4 +1,22 @@
 services:
+  api:
+    build: .
+    environment:
+      DATABASE_URL: postgresql://mall:mall@postgres:5432/mall
+      REDIS_HOST: redis
+      JWT_SECRET: ${JWT_SECRET}
+      JWT_REFRESH_SECRET: ${JWT_REFRESH_SECRET}
+    ports:
+      - "3000:3000"
+    depends_on:
+      - postgres
+      - redis
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://localhost:3000/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+
   postgres:
     image: postgres:16
     environment:
