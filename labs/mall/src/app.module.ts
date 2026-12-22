@@ -12,6 +12,8 @@ import { RedisModule } from './redis/redis.module';
 import { EventsModule } from './events/events.module';
 import { OutboxModule } from './outbox/outbox.module';
 import { HealthModule } from './health/health.module';
+import { GatewayModule } from './gateway/gateway.module';
+import { SseModule } from './sse/sse.module';
 import { ReportService } from './tasks/report.service';
 import { TraceMiddleware } from './common/trace.middleware';
 import { AllExceptionFilter } from './common/all-exception.filter';
@@ -36,6 +38,8 @@ import { validateConfig } from './config/env.validation';
     EventsModule,
     OutboxModule,
     HealthModule,
+    GatewayModule,
+    SseModule,
     PaymentModule.forRootAsync({
       useFactory: () => ({ apiKey: process.env.PAY_API_KEY ?? 'dev-key' }),
     }),
