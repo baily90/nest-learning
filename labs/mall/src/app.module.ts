@@ -3,6 +3,7 @@ import { APP_FILTER } from '@nestjs/core';
 import { ProductModule } from './products/product.module';
 import { TenantModule } from './tenant/tenant.module';
 import { PaymentModule } from './payment/payment.module';
+import { AuthModule } from './auth/auth.module';
 import { TraceMiddleware } from './common/trace.middleware';
 import { AllExceptionFilter } from './common/all-exception.filter';
 
@@ -10,6 +11,7 @@ import { AllExceptionFilter } from './common/all-exception.filter';
   imports: [
     ProductModule,
     TenantModule,
+    AuthModule,
     PaymentModule.forRootAsync({
       useFactory: () => ({ apiKey: process.env.PAY_API_KEY ?? 'dev-key' }),
     }),
