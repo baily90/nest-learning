@@ -8,8 +8,22 @@ datasource db {
 }
 
 model User {
-  id     Int     @id @default(autoincrement())
-  orders Order[]
+  id           Int            @id @default(autoincrement())
+  email        String         @unique
+  passwordHash String
+  role         String         @default("user")
+  orders       Order[]
+  refreshTokens RefreshToken[]
+}
+
+model RefreshToken {
+  id        String    @id @default(cuid())
+  userId    Int
+  user      User      @relation(fields: [userId], references: [id])
+  tokenHash String    @unique
+  familyId  String
+  revokedAt DateTime?
+  createdAt DateTime  @default(now())
 }
 
 model Product {
