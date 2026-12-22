@@ -1,6 +1,6 @@
 # 附录 C：ORM 对比
 
-第 8 章给了选型结论，这里展开对比 Prisma / TypeORM / Drizzle 三个主流选择。
+第 14 章给了选型结论，这里展开对比 Prisma / TypeORM / Drizzle 三个主流选择。
 
 ## 对比表
 

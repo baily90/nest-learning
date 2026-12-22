@@ -2,7 +2,7 @@
 
 ## NestJS vs Express vs Fastify vs Hono
 
-NestJS 本身不是一个 HTTP 服务器，它构建在 Express / Fastify / node:http 之上。所以"对比"分两层：**框架层（Nest vs 直接用 Express 等）** 和 **引擎层（Express vs Fastify vs node:http）**。
+NestJS 本身不是一个 HTTP 服务器，它构建在 Express / Fastify / node:http 之上。所以"对比"分两层：框架层（Nest vs 直接用 Express 等）和引擎层（Express vs Fastify vs node:http）。
 
 ### 框架层
 
@@ -18,12 +18,10 @@ NestJS 本身不是一个 HTTP 服务器，它构建在 Express / Fastify / node
 
 ### 引擎层（Nest 底下用谁）
 
-官方基准（Nest v12）：Nest on node:http 比 Express 高约 50% 吞吐，比裸 Fastify 低约 3%。
-
 | 引擎 | 生态 | 性能 | 选择 |
 |------|------|------|------|
 | Express | 最成熟 | 基准 | 默认 |
 | Fastify | 较成熟 | 高 | 性能敏感 |
 | node:http | 零依赖 | 高 | 极致轻量 |
 
-**结论**：默认 Express，性能瓶颈出现再换 Fastify。详见第 7 章。
+**结论**：默认 Express，性能瓶颈出现再换 Fastify。详见第 12 章。
