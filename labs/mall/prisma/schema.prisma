@@ -7,8 +7,30 @@ datasource db {
   url      = env("DATABASE_URL")
 }
 
+model User {
+  id     Int     @id @default(autoincrement())
+  orders Order[]
+}
+
 model Product {
-  id    Int    @id @default(autoincrement())
+  id    Int          @id @default(autoincrement())
   name  String
   price Int
+  items OrderItem[]
+}
+
+model Order {
+  id     Int         @id @default(autoincrement())
+  userId Int
+  user   User        @relation(fields: [userId], references: [id])
+  items  OrderItem[]
+}
+
+model OrderItem {
+  orderId   Int
+  productId Int
+  order     Order   @relation(fields: [orderId], references: [id])
+  product   Product @relation(fields: [productId], references: [id])
+  qty       Int
+  @@id([orderId, productId])
 }

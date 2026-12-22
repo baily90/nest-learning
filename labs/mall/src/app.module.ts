@@ -4,6 +4,8 @@ import { ProductModule } from './products/product.module';
 import { TenantModule } from './tenant/tenant.module';
 import { PaymentModule } from './payment/payment.module';
 import { AuthModule } from './auth/auth.module';
+import { PrismaModule } from './prisma/prisma.module';
+import { OrderModule } from './orders/order.module';
 import { TraceMiddleware } from './common/trace.middleware';
 import { AllExceptionFilter } from './common/all-exception.filter';
 import { TransformInterceptor } from './common/transform.interceptor';
@@ -11,9 +13,11 @@ import { LoggingInterceptor } from './common/logging.interceptor';
 
 @Module({
   imports: [
+    PrismaModule,
     ProductModule,
     TenantModule,
     AuthModule,
+    OrderModule,
     PaymentModule.forRootAsync({
       useFactory: () => ({ apiKey: process.env.PAY_API_KEY ?? 'dev-key' }),
     }),
