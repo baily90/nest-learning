@@ -10,6 +10,7 @@ import { PrismaModule } from './prisma/prisma.module';
 import { OrderModule } from './orders/order.module';
 import { RedisModule } from './redis/redis.module';
 import { EventsModule } from './events/events.module';
+import { OutboxModule } from './outbox/outbox.module';
 import { HealthModule } from './health/health.module';
 import { ReportService } from './tasks/report.service';
 import { TraceMiddleware } from './common/trace.middleware';
@@ -33,6 +34,7 @@ import { validateConfig } from './config/env.validation';
     AuthModule,
     OrderModule,
     EventsModule,
+    OutboxModule,
     HealthModule,
     PaymentModule.forRootAsync({
       useFactory: () => ({ apiKey: process.env.PAY_API_KEY ?? 'dev-key' }),

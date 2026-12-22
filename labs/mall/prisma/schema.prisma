@@ -8,11 +8,11 @@ datasource db {
 }
 
 model User {
-  id           Int            @id @default(autoincrement())
-  email        String         @unique
-  passwordHash String
-  role         String         @default("user")
-  orders       Order[]
+  id            Int            @id @default(autoincrement())
+  email         String         @unique
+  passwordHash  String
+  role          String         @default("user")
+  orders        Order[]
   refreshTokens RefreshToken[]
 }
 
@@ -24,6 +24,19 @@ model RefreshToken {
   familyId  String
   revokedAt DateTime?
   createdAt DateTime  @default(now())
+}
+
+model IdempotencyKey {
+  key       String   @id
+  result    String?
+  createdAt DateTime @default(now())
+}
+
+model Outbox {
+  id      Int      @id @default(autoincrement())
+  event   String
+  payload String
+  sentAt  DateTime?
 }
 
 model Product {
