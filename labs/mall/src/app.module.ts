@@ -1,4 +1,5 @@
 import { Module, NestModule, MiddlewareConsumer } from '@nestjs/common';
+import { ConfigModule } from '@nestjs/config';
 import { APP_FILTER, APP_INTERCEPTOR } from '@nestjs/core';
 import { ProductModule } from './products/product.module';
 import { TenantModule } from './tenant/tenant.module';
@@ -11,9 +12,15 @@ import { TraceMiddleware } from './common/trace.middleware';
 import { AllExceptionFilter } from './common/all-exception.filter';
 import { TransformInterceptor } from './common/transform.interceptor';
 import { LoggingInterceptor } from './common/logging.interceptor';
+import { validateConfig } from './config/env.validation';
 
 @Module({
   imports: [
+    ConfigModule.forRoot({
+      isGlobal: true,
+      envFilePath: ['.env.local', '.env'],
+      validate: validateConfig,
+    }),
     PrismaModule,
     RedisModule,
     ProductModule,
