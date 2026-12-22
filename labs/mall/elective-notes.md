@@ -35,18 +35,52 @@ export class OrderMcpTools {
 
 ## ch49 AI 应用（@nestjs/ai）
 
+安装：`npm i @nestjs/ai @nestjs/resilience ai @ai-sdk/openai zod`
+
 ```typescript
+// app.module.ts —— 注册模型
+AiModule.forRoot({
+  isGlobal: true,
+  models: { default: openai('gpt-5') },
+  defaults: { timeout: '30s', retry: { attempts: 3 } },
+});
+
+// 生成文本
 @Injectable()
 export class DescriptionService {
   constructor(private readonly ai: AiService) {}
   async generate(productName: string) {
     const { text } = await this.ai.generateText({
-      model: 'deepseek-chat',
+      label: 'generate-description',
+      instructions: '你是电商文案助手。',
       prompt: `为商品「${productName}」写一段卖点描述`,
     });
     return text;
   }
 }
+
+// Agent Function：把 service 方法变成 AI 工具（走鉴权）
+@Injectable()
+export class OrdersTools {
+  constructor(private readonly orders: OrdersService) {}
+
+  @AgentFunction({
+    name: 'find-order',
+    description: '按 id 查询订单',
+    inputSchema: z.object({ orderId: z.string().describe('订单 id') }),
+  })
+  async find({ orderId }: { orderId: string }) {
+    return this.orders.findById(orderId);
+  }
+}
+
+// 调用时列出工具 + 指定身份
+const { text } = await this.ai.generateText({
+  prompt: question,
+  tools: ['find-order'],
+  caller: { request },   // 以当前请求用户身份调用，走守卫鉴权
+  maxSteps: 5,
+});
 ```
 
 > 完整 API 以 docs.nestjs.com 最新文档为准。
