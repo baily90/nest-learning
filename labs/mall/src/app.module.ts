@@ -1,11 +1,13 @@
 import { Module, NestModule, MiddlewareConsumer } from '@nestjs/common';
-import { APP_FILTER } from '@nestjs/core';
+import { APP_FILTER, APP_INTERCEPTOR } from '@nestjs/core';
 import { ProductModule } from './products/product.module';
 import { TenantModule } from './tenant/tenant.module';
 import { PaymentModule } from './payment/payment.module';
 import { AuthModule } from './auth/auth.module';
 import { TraceMiddleware } from './common/trace.middleware';
 import { AllExceptionFilter } from './common/all-exception.filter';
+import { TransformInterceptor } from './common/transform.interceptor';
+import { LoggingInterceptor } from './common/logging.interceptor';
 
 @Module({
   imports: [
@@ -18,6 +20,8 @@ import { AllExceptionFilter } from './common/all-exception.filter';
   ],
   providers: [
     { provide: APP_FILTER, useClass: AllExceptionFilter },
+    { provide: APP_INTERCEPTOR, useClass: LoggingInterceptor },
+    { provide: APP_INTERCEPTOR, useClass: TransformInterceptor },
   ],
 })
 export class AppModule implements NestModule {
