@@ -1,4 +1,4 @@
-import { Injectable } from '@nestjs/common';
+import { Injectable, NotFoundException } from '@nestjs/common';
 
 export interface Product {
   id: number;
@@ -14,7 +14,18 @@ export class ProductRepository {
     { id: 2, name: '鼠标', price: 99 },
   ];
 
-  findAll(): Product[] {
-    return this.products;
+  findAll(page: number, size: number): Product[] {
+    const start = (page - 1) * size;
+    return this.products.slice(start, start + size);
+  }
+
+  findById(id: number): Product | undefined {
+    return this.products.find((p) => p.id === id);
+  }
+
+  create(dto: { name: string; price: number }): Product {
+    const product: Product = { id: this.products.length + 1, ...dto };
+    this.products.push(product);
+    return product;
   }
 }
