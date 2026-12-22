@@ -1,7 +1,8 @@
-import { Module } from '@nestjs/common';
+import { Module, NestModule, MiddlewareConsumer } from '@nestjs/common';
 import { ProductModule } from './products/product.module';
 import { TenantModule } from './tenant/tenant.module';
 import { PaymentModule } from './payment/payment.module';
+import { TraceMiddleware } from './common/trace.middleware';
 
 @Module({
   imports: [
@@ -12,4 +13,8 @@ import { PaymentModule } from './payment/payment.module';
     }),
   ],
 })
-export class AppModule {}
+export class AppModule implements NestModule {
+  configure(consumer: MiddlewareConsumer) {
+    consumer.apply(TraceMiddleware).forRoutes('*');
+  }
+}
