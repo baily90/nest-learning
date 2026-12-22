@@ -3,6 +3,7 @@ import {
 } from '@nestjs/common';
 import { ProductService } from './product.service';
 import { ParseIntArrayPipe } from '../common/parse-int-array.pipe';
+import { CreateProductDto } from './dto/create-product.dto';
 
 @Controller('products')
 export class ProductController {
@@ -23,7 +24,7 @@ export class ProductController {
   // POST /products  创建商品，返回 201
   @Post()
   @HttpCode(HttpStatus.CREATED)
-  create(@Body() dto: { name: string; price: number }) {
+  create(@Body() dto: CreateProductDto) {
     return this.service.create(dto);
   }
 }
