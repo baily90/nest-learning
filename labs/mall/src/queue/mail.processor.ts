@@ -1,4 +1,4 @@
-import { Processor, Process, OnWorkerEvent } from '@nestjs/bull';
+import { Processor, Process, OnQueueFailed } from '@nestjs/bull';
 import { InjectQueue } from '@nestjs/bull';
 import { Job, Queue } from 'bull';
 import { Logger } from '@nestjs/common';
@@ -15,7 +15,7 @@ export class MailProcessor {
     this.logger.log(`发送确认邮件：订单 ${job.data.orderId}`);
   }
 
-  @OnWorkerEvent('failed')
+  @OnQueueFailed()
   async onFailed(job: Job, err: Error) {
     if (job.attemptsMade >= (job.opts.attempts ?? 1)) {
       await this.deadQueue.add('dead', { ...job.data, error: err.message });

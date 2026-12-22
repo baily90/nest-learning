@@ -7,7 +7,7 @@ import { MailProcessor } from './mail.processor';
     BullModule.forRootAsync({
       inject: [],
       useFactory: () => ({
-        connection: { host: process.env.REDIS_HOST ?? 'localhost', port: 6379 },
+        url: `redis://${process.env.REDIS_HOST ?? 'localhost'}:6379`,
       }),
     }),
     BullModule.registerQueue({ name: 'mail' }, { name: 'mail-dead' }),

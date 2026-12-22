@@ -60,6 +60,9 @@ export class AuthService {
     });
 
     const user = await this.prisma.user.findUnique({ where: { id: payload.sub } });
+    if (!user) {
+      throw new UnauthorizedException('用户不存在');
+    }
     return this.issueTokens(user.id, user.role, stored.familyId);
   }
 
