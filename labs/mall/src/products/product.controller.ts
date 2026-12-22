@@ -1,7 +1,8 @@
 import {
-  Controller, Get, Post, Param, Query, Body, HttpCode, HttpStatus,
+  Controller, Get, Post, Param, Query, Body, HttpCode, HttpStatus, ParseIntPipe,
 } from '@nestjs/common';
 import { ProductService } from './product.service';
+import { ParseIntArrayPipe } from '../common/parse-int-array.pipe';
 
 @Controller('products')
 export class ProductController {
@@ -13,10 +14,10 @@ export class ProductController {
     return this.service.list(Number(page), Number(size));
   }
 
-  // GET /products/:id  单个商品
+  // GET /products/:id  单个商品（id 自动转 number）
   @Get(':id')
-  getOne(@Param('id') id: string) {
-    return this.service.findById(Number(id));
+  getOne(@Param('id', ParseIntPipe) id: number) {
+    return this.service.findById(id);
   }
 
   // POST /products  创建商品，返回 201
