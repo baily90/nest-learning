@@ -16,7 +16,7 @@ export class PaymentModule {
   }
 
   static forRootAsync(options: {
-    useFactory: (...args: any[]) => Promise<{ apiKey: string }>;
+    useFactory: (...args: any[]) => { apiKey: string } | Promise<{ apiKey: string }>;
     inject?: any[];
   }): DynamicModule {
     return {
