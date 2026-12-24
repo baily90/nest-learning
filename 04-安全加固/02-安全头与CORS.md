@@ -16,9 +16,17 @@
 
 ## 第一块：安全头（helmet）
 
+### 它是什么、怎么装
+
+`helmet` 是一个第三方中间件（不是 Nest 官方的，是 Express 生态的），作用是**自动给响应加一堆安全头**，防常见的 Web 攻击。
+
+```bash
+npm i helmet
+```
+
 ```typescript
 import helmet from 'helmet';
-app.use(helmet());
+app.use(helmet());   // 一行，自动加所有安全头
 ```
 
 helmet 设置一系列 HTTP 安全头：

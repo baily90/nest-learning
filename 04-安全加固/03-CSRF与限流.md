@@ -16,6 +16,20 @@
 
 ## 第一块：限流（@nestjs/throttler）
 
+### 它是什么、怎么装
+
+`@nestjs/throttler` 是 Nest 官方的限流包，用于"限制某接口在单位时间内的请求次数"，超限返回 429。核心三个东西：
+
+| 东西 | 是什么 |
+|------|--------|
+| `ThrottlerModule.forRoot()` | 配置默认限流规则（ttl 时间窗口 + limit 次数） |
+| `ThrottlerGuard` | 守卫，执行限流检查 |
+| `@Throttle({...})` | 装饰器，给单个接口覆盖更严的限流规则 |
+
+```bash
+npm i @nestjs/throttler
+```
+
 ```typescript
 import { ThrottlerModule } from '@nestjs/throttler';
 

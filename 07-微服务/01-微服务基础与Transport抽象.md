@@ -26,6 +26,24 @@ Transport 抽象解决"微服务间通信方式可替换"——业务代码写�
 
 ---
 
+## @nestjs/microservices 是什么、怎么装
+
+`@nestjs/microservices` 是 Nest 官方的微服务包，提供"非 HTTP 的通信能力"。核心几个东西：
+
+| 东西 | 是什么 |
+|------|--------|
+| `NestFactory.createMicroservice()` | 创建一个微服务（监听消息，而非 HTTP 端口） |
+| `Transport` | 枚举，列出所有支持的传输协议（TCP/Redis/RabbitMQ/Kafka/gRPC...） |
+| `@MessagePattern()` / `@EventPattern()` | 装饰器，定义消息处理路由 |
+| `ClientProxy` | 客户端抽象，用来 `send()/emit()` 调用别的服务 |
+| `ClientsModule.register()` | 注册客户端（配置要连哪个服务） |
+
+```bash
+npm i @nestjs/microservices
+```
+
+---
+
 ## 第一块：创建一个微服务
 
 ### 和 HTTP 应用的区别

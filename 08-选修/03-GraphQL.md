@@ -14,6 +14,25 @@ GraphQL 解决"多端、复杂查询下，REST 接口过细或过粗"的问题�
 
 ---
 
+## @nestjs/graphql 是什么、怎么装
+
+`@nestjs/graphql` 是 Nest 官方的 GraphQL 包。核心几个装饰器：
+
+| 东西 | 是什么 |
+|------|--------|
+| `@ObjectType()` | 声明一个 GraphQL 对象类型（相当于"响应实体"） |
+| `@Field()` | 声明对象的一个字段 |
+| `@Resolver()` | 声明一个"解析器"（处理查询/变更） |
+| `@Query()` | 声明一个查询（读） |
+| `@Mutation()` | 声明一个变更（写） |
+| `@Args()` | 取参数 |
+
+```bash
+npm i @nestjs/graphql @nestjs/apollo @apollo/server graphql
+```
+
+---
+
 ## 全景图：两种构建方式
 
 Nest 用 `@nestjs/graphql`，两种方式：

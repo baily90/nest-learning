@@ -28,7 +28,19 @@ Gateway 是"WebSocket 版的 controller"——它监听 WebSocket 连接，处�
 
 ## 第一块：创建 Gateway
 
-Nest 用 `@nestjs/websockets`，核心是 **Gateway**：
+### @nestjs/websockets 是什么、怎么装
+
+`@nestjs/websockets` 是 Nest 官方的 WebSocket 包，底层基于 Socket.IO，核心是 **Gateway**（WebSocket 版的 controller）。几个关键装饰器：
+
+| 东西 | 是什么 |
+|------|--------|
+| `@WebSocketGateway()` | 声明一个 Gateway（WebSocket 入口） |
+| `@WebSocketServer()` | 拿到 Server 实例，用来主动推送 |
+| `@SubscribeMessage('事件')` | 监听客户端发来的消息 |
+
+```bash
+npm i @nestjs/websockets @nestjs/platform-socket.io socket.io
+```
 
 ```typescript
 import { WebSocketGateway, WebSocketServer, SubscribeMessage } from '@nestjs/websockets';
